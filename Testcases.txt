@@ -1,0 +1,173 @@
+
+~~~~~~~ File Structure and Output Format ~~~~~~~
+
+Test#.txt: <description>
+Input sequence: <numbers inserted in order>
+
+Expected Output:
+      Final red black tree:
+      <tree printed, showing each node as (key, color)>
+
+      Verification of red black tree properties:
+      1. Every node is either black or red: <true/false>
+      2. The root is black: <true/false>
+      3. Every leaf (NIL) is black: <true/false>
+      4. If a node is red, both its children are black: <true/false>
+      5. For each node, all paths from the node to descendent NIL
+      leaves contain the same number of black nodes: <true/false>
+
+~~~~~~~ Test Cases ~~~~~~~
+
+Test1.txt: Single insertion
+Input sequence: 10
+
+Expected Output:
+      Final red black tree:
+
+      (10, BLACK)
+
+      Verification of red black tree properties:
+      1. Every node is either black or red: <true>
+      2. The root is black: <true>
+      3. Every leaf (NIL) is black: <true>
+      4. If a node is red, both its children are black: <true>
+      5. For each node, all paths from the node to descendent NIL
+      leaves contain the same number of black nodes: <true>
+
+Explanation:
+      Only one node is inserted. It becomes the root and is recolored
+      to BLACK in line 16 of RB-INSERT when RB-INSERT-FIXUP
+      terminates. No rotations or recoloring cases (1, 2, or 3) are
+      triggered.
+
+Test2.txt: Sequential increasing insertions (left rotation)
+Input sequence: 10 20 30
+
+Expected Output:
+      Final red black tree:
+
+              (30, RED)
+      (20, BLACK)
+              (10, RED)
+
+      Verification of red black tree properties:
+      1. Every node is either black or red: <true>
+      2. The root is black: <true>
+      3. Every leaf (NIL) is black: <true>
+      4. If a node is red, both its children are black: <true>
+      5. For each node, all paths from the node to descendent NIL
+      leaves contain the same number of black nodes: <true>
+
+Explanation:
+      The insertion of 30 causes a violation because both the
+      parent (20) and grandparent (10) are RED. The uncle of 30
+      is NIL (BLACK), so RB-INSERT-FIXUP triggers Case 2 followed
+      by Case 3. A LEFT-ROTATE is performed on 10 (the grandparent),
+      followed by recoloring. The tree is restructured, and 20
+      becomes the new root.
+
+Test3.txt: Sequential decreasing insertions (right rotation)
+Input sequence: 30 20 10
+
+Expected Output:
+      Final red black tree:
+
+              (30, RED)
+      (20, BLACK)
+              (10, RED)
+
+      Verification of red black tree properties:
+      1. Every node is either black or red: <true>
+      2. The root is black: <true>
+      3. Every leaf (NIL) is black: <true>
+      4. If a node is red, both its children are black: <true>
+      5. For each node, all paths from the node to descendent NIL
+      leaves contain the same number of black nodes: <true>
+
+
+Explanation:
+	The insertion of 10 causes a violation because both the parent
+	(20) and newly inserted node are RED, and the uncle of 10 is
+	NIL (BLACK). RB-INSERT-FIXUP triggers Case 2 followed by
+	Case 3. A RIGHT-ROTATE is performed on 30 (the grandparent),
+	and recoloring follows. The tree becomes balanced, and 20
+	becomes the new root.
+
+Test4.txt: Recoloring case (parent and uncle red)
+Input sequence: 10 5 15 1 7
+
+Expected Output:
+      Final red black tree:
+
+        (15, BLACK)
+(10, BLACK)
+                (7, RED)
+        (5, BLACK)
+                (1, RED)
+
+      Verification of red black tree properties:
+      1. Every node is either black or red: <true>
+      2. The root is black: <true>
+      3. Every leaf (NIL) is black: <true>
+      4. If a node is red, both its children are black: <true>
+      5. For each node, all paths from the node to descendent NIL
+      leaves contain the same number of black nodes: <true>
+
+Explanation:
+      The insertion of 7 makes both the parent (5) and uncle
+      (15) RED. RB-INSERT-FIXUP triggers Case 1 (lines 4–8) to
+      recolor parent and uncle BLACK and grandparent (10) RED,
+      then recolors root BLACK at line 16. No rotations occur.
+
+Test5.txt: Complex insertion (multiple fix-ups)
+Input sequence: 10 20 30 15 25 5 1
+
+Expected Output:
+      Final red black tree:
+
+        (30, BLACK)
+                (25, RED)
+(20, BLACK)
+                (15, BLACK)
+        (10, RED)
+                (5, BLACK)
+                        (1, RED)
+
+      Verification of red black tree properties:
+      1. Every node is either black or red: <true>
+      2. The root is black: <true>
+      3. Every leaf (NIL) is black: <true>
+      4. If a node is red, both its children are black: <true>
+      5. For each node, all paths from the node to descendent NIL
+      leaves contain the same number of black nodes: <true>
+
+Explanation:
+      Multiple insertions trigger a sequence of RB-INSERT-FIXUP
+      operations. Case 1 is triggered when inserting 15
+      (parent and uncle are RED), and Case 3 rotations occur when
+      inserting 5 and 1 to restore balance. The final structure
+      maintains black height consistency and balanced distribution
+      of red nodes.
+
+Test6.txt: Duplicate key handling
+Input sequence: 10 10
+
+Expected Output:
+      Final red black tree:
+
+        (10, RED)
+(10, BLACK)
+
+      Verification of red black tree properties:
+      1. Every node is either black or red: < true>
+      2. The root is black: <true>
+      3. Every leaf (NIL) is black: <true>
+      4. If a node is red, both its children are black: <true>
+      5. For each node, all paths from the node to descendent NIL
+      leaves contain the same number of black nodes: <true>
+
+Explanation:
+      When inserting a duplicate, the new node is placed as the
+      right child of the existing node with the same key
+      (line 13 in RB-INSERT). Since the parent is BLACK, no fix-up
+      cases (1, 2, or 3) are triggered. The tree remains valid.
